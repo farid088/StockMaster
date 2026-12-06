@@ -38,11 +38,11 @@ public class ProductService : IProductService
             throw new Exception("A product with this name and brand already exists!");
     }
 
-    public async Task<IEnumerable<ProductResponseDto>> GetAllProducts()
+    public async Task<IEnumerable<ProductResponseDto>> GetAllProducts(bool includeInactive = false)
     {
         return await Task.Run(() =>
             _database.Products
-                .Where(p => p.IsActive)
+                .Where(p => includeInactive || p.IsActive)
                 .Select(p => new ProductResponseDto
                 {
                     Id = p.Id,
